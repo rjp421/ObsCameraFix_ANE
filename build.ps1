@@ -23,14 +23,21 @@ function Invoke-Native([string]$What, [scriptblock]$Command) {
 foreach ($arch in @(@('x86', 'win'), @('x64', 'win64'))) {
 	$dir = "$out\$($arch[0])"
 	New-Item -ItemType Directory -Force $dir | Out-Null
-	# /MT: users do not need the Visual C++ runtime installed
-	$cl = "cl /nologo /std:c++17 /O2 /W4 /WX /EHsc /MT /LD /utf-8 /I`"$Sdk\include`" `"$here\native\ObsCameraFix.cpp`" /Fo`"$dir\\`" /Fe`"$dir\ObsCameraFix.dll`" /link /DYNAMICBASE /NXCOMPAT `"$Sdk\lib\$($arch[1])\FlashRuntimeExtensions.lib`" strmiids.lib ole32.lib"
+	# /MT: users do not need the Visual C++ runtime installed. 0x0A00: only allow what Windows 10 has
+	$cl = "cl /nologo /std:c++17 /O2 /W4 /WX /EHsc /MT /LD /utf-8 /DWINVER=0x0A00 /D_WIN32_WINNT=0x0A00 /DNTDDI_VERSION=0x0A000000 /I`"$Sdk\include`" `"$here\native\ObsCameraFix.cpp`" /Fo`"$dir\\`" /Fe`"$dir\ObsCameraFix.dll`" /link /DYNAMICBASE /NXCOMPAT `"$Sdk\lib\$($arch[1])\FlashRuntimeExtensions.lib`" strmiids.lib ole32.lib`r`n@if errorlevel 1 exit /b 1`r`n@dumpbin /nologo /dependents /headers `"$dir\ObsCameraFix.dll`" >`"$dir\dumpbin.txt`""
 	$bat = "$dir\compile.cmd"
-	Set-Content $bat "@call `"$vs\VC\Auxiliary\Build\vcvarsall.bat`" $($arch[0]) >nul`r`n@$cl" -Encoding ascii
+	Set-Content $bat "@set PATH=%PATH%;${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer`r`n@call `"$vs\VC\Auxiliary\Build\vcvarsall.bat`" $($arch[0]) >nul`r`n@$cl" -Encoding ascii
 	Invoke-Native "C++ build $($arch[0])" { cmd /c $bat }
+
+	# only DLLs that every Windows 10 has, and AIR itself, may be needed
+	$needs = Select-String -Path "$dir\dumpbin.txt" -Pattern '^\s+(\S.*\.dll)\s*$' | ForEach-Object { $_.Matches[0].Groups[1].Value }
+	$other = $needs | Where-Object { $_ -notin 'KERNEL32.dll', 'ole32.dll', 'Adobe AIR.dll' }
+	if (-not $needs -or $other) { throw "Unexpected DLLs needed by the $($arch[0]) version: $other" }
+	"$($arch[0]) needs: $($needs -join ', ')"
 }
 
-Invoke-Native 'compc' { java -jar "$Sdk\lib\compc.jar" "+flexlib=$Sdk\frameworks" +configname=air "-source-path=$here\as3" '-include-classes=me.whohacked.ane.ObsCameraFix' -swf-version=44 "-output=$out\ObsCameraFix.swc" }
+# an app cannot use an extension with a newer SWF version than its own, so this one is kept low
+Invoke-Native 'compc' { java -jar "$Sdk\lib\compc.jar" "+flexlib=$Sdk\frameworks" +configname=air "-source-path=$here\as3" '-include-classes=me.whohacked.ane.ObsCameraFix' -swf-version=14 "-output=$out\ObsCameraFix.swc" }
 
 # each platform folder gets the library.swf from the swc
 Add-Type -AssemblyName System.IO.Compression.FileSystem

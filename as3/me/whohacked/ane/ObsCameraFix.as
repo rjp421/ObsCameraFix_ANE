@@ -17,7 +17,6 @@ package me.whohacked.ane
 		// "installed"      the fix is active
 		// "noCamera"       OBS, or its virtual camera, is not installed
 		// "unknownCamera"  the OBS camera is not built the way this fix expects, nothing was changed
-		// "protected"      Windows refused the change
 		// "notSupported"   the extension could not be loaded (not Windows, or missing from the app)
 		public static function install():String
 		{

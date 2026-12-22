@@ -4,6 +4,11 @@ An Adobe AIR native extension (ANE) for Windows that makes the OBS Virtual Camer
 
 **Status: prototype.**
 
+For Windows 10 and 11, in 32-bit and 64-bit AIR apps.
+
+Tested on Windows 11 with AIR 51.5.1 (32-bit and 64-bit) and OBS 33.0.3 at 1920x1080. Built for Windows 10
+as the oldest version, but not tested there yet. Publishing the camera to a server is not tested yet either.
+
 ## The problem
 
 `Camera.getCamera()` finds the OBS Virtual Camera, but no frames arrive: `currentFPS` stays 0 and
@@ -16,6 +21,10 @@ connect it to its own video display.
 
 Windows loads the OBS camera into the AIR process as a COM object. `install()` replaces that object's
 `IAMStreamConfig::SetFormat` function with one that asks for YUY2 whenever AIR asks for NV12.
+
+It also fixes turning the camera off and on again. On a restart, AIR's own video input still offers the
+format of the previous connection, with contents that are no longer valid, and ends up unconnected. The
+extension hides that offer for the OBS camera, and removes the parts of the old connection that AIR leaves behind.
 
 Only the memory of the running app changes. The OBS files, the registry and other cameras are not touched.
 
@@ -42,13 +51,7 @@ trace(ObsCameraFix.install());
 | `installed` | The fix is active |
 | `noCamera` | OBS, or its virtual camera, is not installed |
 | `unknownCamera` | The OBS camera is not built the way the fix expects; nothing was changed |
-| `protected` | Windows refused the change |
 | `notSupported` | The extension could not be loaded |
-
-## Known problem
-
-After the camera is detached from its last `Video` or `NetStream` and attached again, no frames arrive.
-Keep it attached to a hidden `Video` to avoid this.
 
 ## Build
 
