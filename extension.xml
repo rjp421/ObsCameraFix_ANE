@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<extension xmlns="http://ns.adobe.com/air/extension/51.0">
+	<id>me.whohacked.ane.ObsCameraFix</id>
+	<versionNumber>0.0.1</versionNumber>
+	<platforms>
+		<platform name="Windows-x86">
+			<applicationDeployment>
+				<nativeLibrary>ObsCameraFix.dll</nativeLibrary>
+				<initializer>ObsCameraFixInitializer</initializer>
+				<finalizer>ObsCameraFixFinalizer</finalizer>
+			</applicationDeployment>
+		</platform>
+		<platform name="Windows-x86-64">
+			<applicationDeployment>
+				<nativeLibrary>ObsCameraFix.dll</nativeLibrary>
+				<initializer>ObsCameraFixInitializer</initializer>
+				<finalizer>ObsCameraFixFinalizer</finalizer>
+			</applicationDeployment>
+		</platform>
+	</platforms>
+</extension>
