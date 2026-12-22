@@ -33,10 +33,14 @@ Only the memory of the running app changes. The OBS files, the registry and othe
 Add the extension to the application descriptor:
 
 ```xml
+<supportedProfiles>extendedDesktop</supportedProfiles>
 <extensions>
 	<extensionID>me.whohacked.ane.ObsCameraFix</extensionID>
 </extensions>
 ```
+
+AIR does not allow extensions in `.air` files (adt error 112). Package the app with `-target native` (an `.exe`
+installer) or `-target bundle` (a folder that includes the AIR runtime).
 
 Call `install()` once, before the first `Camera.getCamera()`:
 
