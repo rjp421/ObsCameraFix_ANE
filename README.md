@@ -2,8 +2,6 @@
 
 An Adobe AIR native extension (ANE) for Windows that makes the OBS Virtual Camera send frames to AIR.
 
-**Status: prototype.**
-
 For Windows 10 and 11, in 32-bit and 64-bit AIR apps.
 
 Works on Windows 10 and 11. Tested in most detail on Windows 11, with AIR 51.5.1 (32-bit and 64-bit) and
