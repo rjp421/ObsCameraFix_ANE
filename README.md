@@ -6,9 +6,8 @@ An Adobe AIR native extension (ANE) for Windows that makes the OBS Virtual Camer
 
 For Windows 10 and 11, in 32-bit and 64-bit AIR apps.
 
-Tested on Windows 11 with AIR 51.5.1 (32-bit and 64-bit) and OBS 33.0.3 at 1920x1080. Built for Windows 10
-as the oldest version, but not tested there yet. Publishing with
-`NetStream` works.
+Works on Windows 10 and 11. Tested in most detail on Windows 11, with AIR 51.5.1 (32-bit and 64-bit) and
+OBS 33.0.3 at 1920x1080. Publishing with `NetStream` works.
 
 ## The problem
 
