@@ -7,7 +7,8 @@ An Adobe AIR native extension (ANE) for Windows that makes the OBS Virtual Camer
 For Windows 10 and 11, in 32-bit and 64-bit AIR apps.
 
 Tested on Windows 11 with AIR 51.5.1 (32-bit and 64-bit) and OBS 33.0.3 at 1920x1080. Built for Windows 10
-as the oldest version, but not tested there yet. Publishing the camera to a server is not tested yet either.
+as the oldest version, but not tested there yet. Publishing with
+`NetStream` works.
 
 ## The problem
 
@@ -66,3 +67,7 @@ Needs Visual Studio Build Tools (C++ compiler and Windows SDK), Java, and a Flex
 ```
 
 The result is `bin\ObsCameraFix.ane`. `bin\unpacked` is for `adl -extdir`.
+
+## License
+
+[MIT](LICENSE)
